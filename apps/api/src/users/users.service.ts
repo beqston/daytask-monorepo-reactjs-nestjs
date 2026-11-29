@@ -1,4 +1,4 @@
-import { BadGatewayException, ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import { BadGatewayException, ConflictException, ForbiddenException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import bcrypt from "bcrypt";
@@ -138,6 +138,11 @@ export class UsersService {
     // body is email, fullName, or password
     const user = await this.prisma.user.findUnique({where:{id}});
     if (!user) throw new NotFoundException('User not found!');
+
+    // If the user is registered via Google, you will not be able to update the profile.
+    if (user.googleId) {
+      throw new ForbiddenException('Google users cannot be updated!');
+    }
     const data: Prisma.UserUpdateInput = {};
 
     if(dto.email && dto.email !== user.email){

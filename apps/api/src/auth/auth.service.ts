@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotAcceptableException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotAcceptableException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { JwtPayloadType } from 'src/types/jwtpayload';
 import { ConfigService } from '@nestjs/config';
@@ -6,6 +6,7 @@ import bcrypt from "bcrypt"
 import { PrismaService } from 'src/prisma/prisma.service';
 import { User } from '@prisma/client';
 import { OAuth2Client } from 'google-auth-library';
+
 interface GoogleUserInfo {
   sub: string;
   email: string;
@@ -13,6 +14,7 @@ interface GoogleUserInfo {
   name?: string;
   picture?: string;
 }
+
 @Injectable()
 export class AuthService {
   private readonly googleClient: OAuth2Client;
@@ -131,37 +133,32 @@ export class AuthService {
     imageUrl:string | null,
   }){
     // fing user with googleId
-    let user = await this.prisma.user.findFirst({
-      where:{
-        OR:[{ googleId: data.googleId }, { email: data.email }],
-      }
+    const byGoogleId = await this.prisma.user.findUnique({
+      where: { googleId: data.googleId },
     });
+    if (byGoogleId){
+      return byGoogleId;
+    };
 
-    // if user not found, create new user
-    if(!user){
-      user = await this.prisma.user.create({
-        data:{
-          email:data.email,
-          googleId:data.googleId,
-          fullName:data.fullName,
-          imageUrl:data.imageUrl || null,
-        }
-      });
-      return user;
+    // if email exist, user can't create account
+    const byEmail = await this.prisma.user.findUnique({
+      where: { email: data.email },
+    });
+    if (byEmail) {
+      throw new ConflictException(
+        'This email is registered with a password. Please log in with email.',
+      );
     }
 
-    // if exist user in database, but has not googleId
-    if(!user.googleId){
-      await this.prisma.user.update({
-        where:{id:user.id},
-        data:{
-          googleId:data.googleId,
-          imageUrl: user.imageUrl ?? data.imageUrl,
-        }
-      })
+    return this.prisma.user.create({
+      data: {
+        email: data.email,
+        googleId: data.googleId,
+        fullName: data.fullName,
+        imageUrl: data.imageUrl,
+      },
+    });
     }
-    return user;
-  }
 
 async loginWithGoogle(accessToken: string) {
   const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
