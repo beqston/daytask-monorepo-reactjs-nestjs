@@ -173,7 +173,7 @@ async loginWithGoogle(accessToken: string) {
 
   const payload = (await res.json()) as GoogleUserInfo;
 
-  if (!payload.sub || !payload.email) {
+  if (!payload.sub || !payload.email || !payload.email_verified) {
     throw new UnauthorizedException("Invalid Google user profile");
   }
 
