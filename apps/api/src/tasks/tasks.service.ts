@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -108,8 +108,10 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} task`;
+  async findOne(id: string) {
+    const task = await this.prisma.task.findUnique({where:{id}});
+    if(!task) throw new NotFoundException("Task not found!");
+    return task;
   }
 
   update(id: number, updateTaskDto: UpdateTaskDto) {
