@@ -50,8 +50,8 @@ export class TasksController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.tasksService.findOne(id);
+  findOneTask(@Param('id') id: string) {
+    return this.tasksService.findOneTask(id);
   }
 
   @Patch(':id')

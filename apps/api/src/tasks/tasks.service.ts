@@ -108,8 +108,15 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     });
   }
 
-  async findOne(id: string) {
-    const task = await this.prisma.task.findUnique({where:{id}});
+  async findOneTask(id: string) {
+    const task = await this.prisma.task.findUnique(
+      {
+        where:{id},
+        select:{title:true, details:true, date:true, time:true, isCompleted:true, percentage:true, subtask:true, members:{
+          select:{imageUrl:true, fullName:true}
+        }}
+      
+      });
     if(!task) throw new NotFoundException("Task not found!");
     return task;
   }
