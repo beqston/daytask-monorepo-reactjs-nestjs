@@ -1,22 +1,15 @@
+import type { MembersType } from "../../pages/tassk-details";
 import ProjectMembers from "./project-members";
 import calendar from "/images/task-details/calendar.png"
 import group from "/images/task-details/group.png"
 
-
-
-import prof1 from "/images/task-details/prof1.png"
-import prof2 from "/images/task-details/prof2.png"
-import prof3 from "/images/task-details/prof3.png"
-
-
-
-
 interface TaskDetailsProps{
     title:string;
     date:string;
+    members: MembersType[];
 }
 
-export default function TaskDetails({title, date}:TaskDetailsProps){
+export default function TaskDetails({title, date, members}:TaskDetailsProps){
     return(
         <article>
             <h2 className="text-primary-pure-white text-3xl text-center mt-12 font-bold">{title}</h2>
@@ -46,7 +39,7 @@ export default function TaskDetails({title, date}:TaskDetailsProps){
                     <div className="flex flex-col justify-between ">
                         <span className="text-primary-blue-100 text-xs">Project Team</span>
                         <div>
-                            <ProjectMembers members={[prof1, prof2, prof3]} />
+                            <ProjectMembers members={members} />
                         </div>
                     </div>
 

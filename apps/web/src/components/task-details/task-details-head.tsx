@@ -5,8 +5,8 @@ import edit from '/images/edit.png'
 export default function TaskDetailsHead(){
     const navigate = useNavigate();
     return(
-        <div className="flex justify-between pt-4 items-center cursor-pointer" onClick={()=>navigate(-1)}>
-            <div className="w-6 h-6">
+        <div className="flex justify-between pt-4 items-center">
+            <div className="w-6 h-6 cursor-pointer" onClick={()=>navigate(-1)}>
                 <img src={arrow} className="bg-cover" alt="arrow" />
             </div>
             <h1 className="text-primary-pure-white text-2xl">Task Details</h1>

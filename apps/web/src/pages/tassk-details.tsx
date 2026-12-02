@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { data, useParams } from "react-router-dom";
 import AddTask from "../components/task-details/add-task";
 import ProgressSection from "../components/task-details/progress-section";
 import ProjectDetails from "../components/task-details/project-details";
@@ -12,35 +12,45 @@ import { isAxiosError } from "axios";
 import { Loading } from "../components/ui/loading";
 import ErrorMessage from "../components/error/error";
 
-interface TaskType{
-    title: string,
-    details: string,
-    percentage: number,
-    time: string,
-    date: string,
-    isCompleted: boolean,
-    subtask?:string,
+export interface MembersType{
+    imageUrl: string | null;
+    fullName: string;
 }
+
+interface TaskType{
+    title: string;
+    details: string;
+    percentage: number;
+    time: string;
+    date: string;
+    isCompleted: boolean;
+    subtask?:string;
+    members:MembersType[];
+}
+type ApiError = { message?: string | string[] };
 
 export default function TaskDetailsPage(){
     const [task, setTask] = useState<TaskType>();
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const {id} = useParams();
 
-    async function get_task(){
+    async function get_task() {
         try {
             setLoading(true);
-            const response = await api.get(`/tasks/${id}`);
-            console.log(response.data);
-            setLoading(false);
+            const response = await api.get<TaskType>(`/tasks/${id}`);
+            console.log(response)
             setTask(response.data);
-        } catch (error:any) {
+        } catch (error) {
+            let errorMessage = "Something went wrong!";
+            if (isAxiosError<ApiError>(error)) {
+                const message = error.response?.data?.message;
+                const text = Array.isArray(message) ? message[0] : message;
+                errorMessage = text || errorMessage;
+            }
+            setError(errorMessage);
+        } finally {
             setLoading(false);
-            const message = error.response?.data?.message;
-            const text = Array.isArray(message)?message[0]:message;
-            const errorMessage = "Something went wrong!";
-            setError(isAxiosError(error)?text || errorMessage:errorMessage);
         }
     }
 
@@ -58,7 +68,7 @@ export default function TaskDetailsPage(){
     return(
         <PagesWrapper>
             <TaskDetailsHead />
-            <TaskDetails title={task.title} date={task.date} />
+            <TaskDetails title={task.title} date={task.date} members={task.members}/>
             <ProjectDetails description={task.details} />
             <ProgressSection percentage={task.percentage}/>
             <TasksSection />
