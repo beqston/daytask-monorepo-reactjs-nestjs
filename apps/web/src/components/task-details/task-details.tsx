@@ -1,7 +1,11 @@
-import type { MembersType } from "../../pages/tassk-details";
 import ProjectMembers from "./project-members";
 import calendar from "/images/task-details/calendar.png"
 import group from "/images/task-details/group.png"
+
+export interface MembersType{
+    imageUrl: string | null;
+    fullName: string;
+}
 
 interface TaskDetailsProps{
     title:string;

@@ -14,7 +14,7 @@ export default function UserList({fullName, user, handleClick}:UserListPropsType
         <div className="flex w-full justify-between border-2 border-primary-blue-100 p-4">
             <div className="flex gap-2">
                 <div className="w-6 h-6 md:w-8 md:h-8">
-                    <img src={profile} alt="profile-image" className="object-fill w-full h-full"/>
+                    <img referrerPolicy="no-referrer" src={user.imageUrl || profile} alt="profile-image" className="object-fill w-full h-full rounded-full"/>
                 </div>
                 <p>{fullName}</p>
             </div>

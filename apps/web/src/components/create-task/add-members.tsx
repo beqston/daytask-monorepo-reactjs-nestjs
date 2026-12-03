@@ -35,14 +35,14 @@ export default function AddMembers(){
                             <div key={member.id} className="flex gap-1 bg-light-blue-100 p-2 items-center">
                                 <div className="flex gap-1 bg-light-blue-100 items-center">
                                     <div className="w-5 h-5 rounded-full">
-                                        <img className="object-fill w-full h-full" src={member.imageUrl?member.imageUrl:profile} alt="profile-image" />
+                                        <img referrerPolicy="no-referrer" className="object-fill w-full h-full rounded-full" src={member.imageUrl||profile} alt="profile-image" />
                                     </div>
                                     <p className="text-primary-pure-white">{firstName}</p>
                                 </div>
 
                                 <div className="w-5 h-5 ml-4 cursor-pointer">
                                     <button type="button" onClick={()=>handleRemoveMember(member.id)} className="w-full h-full">
-                                        <img className="object-fill w-full h-full" src={closesquare} alt="Close" />
+                                        <img referrerPolicy="no-referrer" className="object-fill w-full h-full" src={closesquare} alt="Close" />
                                     </button>
                                 </div>
                             </div>

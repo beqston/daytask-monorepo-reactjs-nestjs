@@ -1,4 +1,4 @@
-import type { MembersType } from "../../pages/tassk-details";
+import type { MembersType } from "./task-details";
 import profileDefault from "/images/profile-default.png";
 
 interface ProjectMembersProps {

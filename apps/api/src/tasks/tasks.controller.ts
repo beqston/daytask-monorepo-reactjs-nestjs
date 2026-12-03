@@ -19,6 +19,11 @@ export class TasksController {
     return this.tasksService.findAllTask();
   }
 
+  @Get('/my-tasks')
+  findAllMyTasks(@GetUser('id') id:string){
+    return this.tasksService.findAllMyTasks(id);
+  }
+
   @Get('completed')
   findCompletedTasks(){
     return this.tasksService.findCompletedTasks();

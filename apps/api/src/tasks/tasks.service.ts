@@ -44,6 +44,19 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     return tasks;
   }
 
+  async findAllMyTasks(authorId:string){
+    const tasks = await this.prisma.task.findMany({
+      where:{OR:[{authorId}, {members:{some:{id:authorId}}}]},
+      select:{title:true, isCompleted:true},
+      orderBy:{
+        date:"desc"
+      },
+      take:10
+    });
+
+    return tasks;
+  }
+
   findCompletedTasks() {
     return this.prisma.task.findMany({
       where: {
