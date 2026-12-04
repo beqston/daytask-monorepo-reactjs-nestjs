@@ -10,12 +10,10 @@ interface TasksType{
 }
 export default function TasksSection(){
     const [tasks, setTasks] = useState<TasksType[]>([]);
-    const[loading, setLoading] = useState(false);
     const[error, setError] = useState<string | null>(null);
 
     async function getAllTasks(){
         try {
-            setLoading(true);
             const {data} = await api.get('/tasks/my-tasks');
             setTasks(data);
         } catch (error) {
@@ -26,8 +24,6 @@ export default function TasksSection(){
                 errorMessage = text || errorMessage;
             }
             setError(errorMessage);
-        }finally{
-            setLoading(false)
         }
     }
 
@@ -40,10 +36,22 @@ export default function TasksSection(){
             {/* section head title */}
             <h3 className="text-primary-pure-white text-xl font-medium">All Tasks</h3>
 
+            {/* if is not tasks */}
+            {
+                tasks.length == 0 && !error && <div className="py-2 text-2xl font-medium text-primary-blue-100">Tasks not found!</div>
+            }
+
+            {/* if is error */}
+
+            {
+
+                error && <div className="py-2 text-2xl font-medium text-red-400">{error}</div>
+            }
+
             {/* all tasks */}
 
             {
-                tasks?.map((task, index)=> <Task key={index} title={task.title} isCompleted={task.isCompleted} />)
+                tasks.length > 0 && tasks?.map((task, index)=> <Task key={index} title={task.title} isCompleted={task.isCompleted} />)
             }
         </section>
     )
