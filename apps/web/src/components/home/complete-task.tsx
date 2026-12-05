@@ -5,12 +5,14 @@ import TaskMembers from './task-members';
 import ErrorMessage from '../error/error';
 import { Loading } from '../ui/loading';
 import type { Task } from '../../types/task';
+import { useNavigate } from 'react-router-dom';
 
 export default function CompleteTask() {
   const [completedTasks, setCompletedTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorText, setErrorText] = useState('');
+  const navigate = useNavigate();
 
   async function getCompletedTasks() {
     try {
@@ -67,7 +69,9 @@ export default function CompleteTask() {
         return (
           <div
             key={item.id}
+            onClick={()=>navigate("/task-details/"+item.id)}
             className={`
+              cursor-pointer
               shrink-0
               w-[85%] sm:w-[70%] md:w-[55%] lg:w-[45%] xl:w-[40%]
               overflow-hidden border-2 border-white p-2

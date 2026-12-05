@@ -6,12 +6,14 @@ import profile from '/images/profile-default.png'
 import { Loading } from '../ui/loading';
 import ErrorMessage from '../error/error';
 import { isAxiosError } from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 export default function PendingTasksContainer(){
     const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
     const [errorText, setErrorText] = useState("");
+    const navigate = useNavigate();
 
     function formatDueDate(date: Date | string): string {
         const d = typeof date === 'string'
@@ -57,7 +59,11 @@ export default function PendingTasksContainer(){
             {
                 pendingTasks.map((task)=>{
                     return(
-                        <article key={task.id} className='text-primary-pure-white bg-light-blue-100 flex flex-col gap-8 p-8 mt-8 '>
+                        <article 
+                            key={task.id} 
+                            onClick={()=>navigate("/task-details/"+task.id)}
+                            className='text-primary-pure-white bg-light-blue-100 flex flex-col gap-8 p-8 mt-8 cursor-pointer'
+                            >
                             <h2 className='text-3xl first-letter:uppercase'>{task.title}</h2>
                             <div className="flex justify-between">
                                 <div className="flex flex-col gap-2">
@@ -68,6 +74,7 @@ export default function PendingTasksContainer(){
                                                 return(
                                                     <div key={member.id} className='relative group'>
                                                         <img
+                                                        referrerPolicy='no-referrer'
                                                         className='rounded-[50%] w-4 h-4 md:w-5 md:h-5 cursor-pointer'
                                                         src={member.imageUrl || profile}
                                                         alt="members"

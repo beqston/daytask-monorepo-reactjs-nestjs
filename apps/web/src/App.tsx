@@ -16,6 +16,7 @@ import Calendar from './pages/calendar'
 import CreateTask from './pages/create-task'
 import Notification from './pages/notification'
 import Profile from './pages/profile'
+import AllTasks from './pages/all-tasks'
 
 function App() {
 
@@ -40,6 +41,7 @@ function App() {
           <Route path='/calendar' element={<Calendar />} />
           <Route path='/notification' element={<Notification />} />
           <Route path='/profile' element={<Profile />} />
+          <Route path='/all-tasks' element={<AllTasks />} />
         </Route>
       </Route>
       

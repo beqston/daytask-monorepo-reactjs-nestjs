@@ -13,6 +13,7 @@ export default function TaskMembers({ members }: TaskMembersProps) {
           <div key={member.id} className='relative group'>
             <img
               className='rounded-[50%] w-4 h-4 md:w-5 md:h-5 cursor-pointer'
+              referrerPolicy="no-referrer"
               src={member.imageUrl || profile}
               alt="members"
             />
