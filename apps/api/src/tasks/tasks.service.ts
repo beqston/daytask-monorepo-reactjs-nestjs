@@ -29,10 +29,11 @@ export class TasksService {
   }
 
 async findMyTasksForProfile(authorId: string, qnt: number = 3) {
+  const take = Math.min(Math.max(qnt, 1), 30);
   return this.prisma.task.findMany({
     where: { authorId },
     include: this.taskInclude,
-    take: qnt,
+    take,
     orderBy: { createdAt: "desc" },
   });
 }
@@ -44,17 +45,15 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     return tasks;
   }
 
-  async findAllMyTasks(authorId:string){
-    const tasks = await this.prisma.task.findMany({
-      where:{OR:[{authorId}, {members:{some:{id:authorId}}}]},
-      select:{title:true, isCompleted:true},
-      orderBy:{
-        date:"desc"
-      },
-      take:10
-    });
+  async findAllMyTasks(authorId: string, qnt: number = 8) {
+    const take = Math.min(Math.max(qnt, 1), 30);
 
-    return tasks;
+    return this.prisma.task.findMany({
+      where: { OR: [{ authorId }, { members: { some: { id: authorId } } }] },
+      select: { id: true, title: true, isCompleted: true },
+      orderBy: { date: "desc" },
+      take,
+    });
   }
 
   findCompletedTasks() {

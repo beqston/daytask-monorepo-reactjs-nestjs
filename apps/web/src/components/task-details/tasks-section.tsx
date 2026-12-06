@@ -3,56 +3,74 @@ import Task from "./task";
 import api from "../../api/api";
 import { isAxiosError } from "axios";
 
-
-interface TasksType{
+interface TasksType {
+    id: string;
     title: string;
     isCompleted: boolean;
 }
-export default function TasksSection(){
+
+const STEP = 2;
+
+export default function TasksSection() {
     const [tasks, setTasks] = useState<TasksType[]>([]);
-    const[error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    const [qnt, setQnt] = useState(3);
+    const [loading, setLoading] = useState(false);
+    const [hasMore, setHasMore] = useState(true);
 
-    async function getAllTasks(){
-        try {
-            const {data} = await api.get('/tasks/my-tasks');
-            setTasks(data);
-        } catch (error) {
-            let errorMessage = "Something went wrong!";
-            if(isAxiosError(error)){
-                const message = error.response?.data?.message;
-                const text = Array.isArray(message)?message[0]:message;
-                errorMessage = text || errorMessage;
+    useEffect(() => {
+        async function getTasks() {
+            setLoading(true);
+            try {
+                const { data } = await api.get(`/tasks/my-tasks?qnt=${qnt}`);
+                setTasks(data);                    
+                setHasMore(data.length >= qnt);
+                setError(null);
+            } catch (error) {
+                let errorMessage = "Something went wrong!";
+                if (isAxiosError(error)) {
+                    const message = error.response?.data?.message;
+                    const text = Array.isArray(message) ? message[0] : message;
+                    errorMessage = text || errorMessage;
+                }
+                setError(errorMessage);
+            } finally {
+                setLoading(false);
             }
-            setError(errorMessage);
         }
-    }
+        getTasks();
+    }, [qnt]);
 
-    useEffect(()=>{
-        getAllTasks();
-    }, []);
+    useEffect(() => {
+        function handleScroll() {
+            const scrolled = window.scrollY + window.innerHeight;
+            const total = document.documentElement.scrollHeight;
 
-    return(
+            if (scrolled >= total - 10 && !loading && hasMore) {
+                setQnt(prev => prev + STEP);
+            }
+        }
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, [loading, hasMore]);
+
+    return (
         <section className="mt-8">
-            {/* section head title */}
             <h3 className="text-primary-pure-white text-xl font-medium">All Tasks</h3>
 
-            {/* if is not tasks */}
-            {
-                tasks.length == 0 && !error && <div className="py-2 text-2xl font-medium text-primary-blue-100">Tasks not found!</div>
-            }
+            {tasks.length === 0 && !error && !loading && (
+                <div className="py-2 text-2xl font-medium text-primary-blue-100">Tasks not found!</div>
+            )}
 
-            {/* if is error */}
+            {error && (
+                <div className="py-2 text-2xl font-medium text-red-400">{error}</div>
+            )}
 
-            {
+            {tasks.map(task => (
+                <Task key={task.id} title={task.title} isCompleted={task.isCompleted} />
+            ))}
 
-                error && <div className="py-2 text-2xl font-medium text-red-400">{error}</div>
-            }
-
-            {/* all tasks */}
-
-            {
-                tasks.length > 0 && tasks?.map((task, index)=> <Task key={index} title={task.title} isCompleted={task.isCompleted} />)
-            }
+            {loading && <div className="py-2 text-primary-blue-100">Loading...</div>}
         </section>
-    )
+    );
 }

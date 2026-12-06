@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query, DefaultValuePipe, ParseIntPipe } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
@@ -20,8 +20,11 @@ export class TasksController {
   }
 
   @Get('/my-tasks')
-  findAllMyTasks(@GetUser('id') id:string){
-    return this.tasksService.findAllMyTasks(id);
+  findAllMyTasks(
+    @GetUser('id') id: string,
+    @Query('qnt', new ParseIntPipe({optional:true})) qnt: number,
+  ) {
+    return this.tasksService.findAllMyTasks(id, qnt);
   }
 
   @Get('completed')
@@ -50,7 +53,7 @@ export class TasksController {
   }
 
   @Get("/for-profile")
-  myTasksForProfile(@GetUser('id') id:string, @Query("quantity") quantity:number){
+  myTasksForProfile(@GetUser('id') id:string, @Query("quantity", new ParseIntPipe({optional:true})) quantity:number){
     return this.tasksService.findMyTasksForProfile(id, quantity);
   }
 
