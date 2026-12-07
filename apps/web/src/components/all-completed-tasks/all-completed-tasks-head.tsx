@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import arrow from '/images/arrowleft.png'
 
-export default function AllTasksHead(){
+export default function AllCompletedTasksHead(){
     const navigate = useNavigate();
     return(
         <div className="flex justify-between pt-4 items-center ">

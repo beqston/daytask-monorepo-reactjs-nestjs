@@ -1,11 +1,11 @@
-import AllTasksHead from "../components/all-tasks/all-tasks-head";
+import AllCompletedTasksHead from "../components/all-completed-tasks/all-completed-tasks-head";
 import Navbar from "../components/ui/navbar";
 import PagesWrapper from "../components/ui/pages-wrapper";
 
-export default function AllTasks(){
+export default function AllCompletedTasks(){
     return(
         <PagesWrapper>
-            <AllTasksHead/>
+            <AllCompletedTasksHead/>
             <Navbar />
         </PagesWrapper>
     )

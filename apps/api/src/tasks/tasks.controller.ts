@@ -28,7 +28,7 @@ export class TasksController {
   }
 
   @Get('completed')
-  findCompletedTasks(){
+  findCompletedTasks(@Query('qnt', new ParseIntPipe({optional:true})) qnt:number){
     return this.tasksService.findCompletedTasks();
   }
 

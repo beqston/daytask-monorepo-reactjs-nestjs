@@ -2,7 +2,7 @@ import { isAxiosError } from "axios";
 import { useState } from "react"
 import api from "../../api/api";
 
-export default function GetAllTasks(){
+export default function GetCompletedAllTasks(){
     const[tasks, setTasks] = useState();
     const[error, setError] = useState<string | null>(null);
     async function getAllTasks(){
