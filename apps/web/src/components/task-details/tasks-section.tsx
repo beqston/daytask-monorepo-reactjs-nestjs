@@ -9,7 +9,7 @@ interface TasksType {
     isCompleted: boolean;
 }
 
-const STEP = 2;
+const STEP = 4;
 
 export default function TasksSection() {
     const [tasks, setTasks] = useState<TasksType[]>([]);

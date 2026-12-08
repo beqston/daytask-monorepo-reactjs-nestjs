@@ -58,15 +58,14 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
   }
 
   async findCompletedTasks(qnt:number=4) {
-    let take = Math.min(Math.max(qnt, 1), 40);
     const tasks=await  this.prisma.task.findMany({
       where: {
         isCompleted: true,
       },
-      take,
+      take:qnt,
       include: this.taskInclude,
     });
-    return 
+    return tasks;
   }
 
   findCompletedTasksFromStart() {
