@@ -3,6 +3,8 @@ import { useEffect, useState } from "react"
 import api from "../../api/api";
 import { Loading } from "../ui/loading";
 import ErrorMessage from "../error/error";
+import AllComppletedTasksMembers from "./members";
+import ProjectProgress from "../project-progress";
 
 interface Member{
     id: string,
@@ -31,11 +33,12 @@ interface Task{
     members:Member[],
     author: Author
 }
-
+const STEP = 4;
 export default function GetCompletedAllTasks(){
     const[tasks, setTasks] = useState<Task[]>([]);
     const[error, setError] = useState<string | null>(null);
     const[loading, setLoading] = useState<boolean>(false);
+    const[qnt, setQnt]= useState(STEP);
 
     async function getAllTasks(){
         setLoading(true);
@@ -68,7 +71,6 @@ export default function GetCompletedAllTasks(){
         return <ErrorMessage text={error} />
     }
 
-
     return(
         <div>
             {
@@ -78,9 +80,16 @@ export default function GetCompletedAllTasks(){
             {
                 tasks.map((task)=>{
                     return(
-                        <div key={task.id} className="text-primary-pure-white p-3 bg-primary-blue-200 m-2">
-                            <h3>{task.title}</h3>
-                            <p>{task.details}</p>
+                        <div className="bg-primary-blue-200 m-2 grid grid-cols-[3fr_1fr]">
+                            <div key={task.id} className="text-primary-pure-white p-3  flex flex-col gap-3">
+                                <h3 className="text-3xl">{task.title}</h3>
+                                <p>{task.details}</p>
+                                <div className="flex gap-2 items-center">
+                                    <h4 className="text-xl text-primary-grey-100">All Members</h4>
+                                    <AllComppletedTasksMembers members={task.members} />
+                                </div>
+                            </div>
+                            <ProjectProgress percentage={100} key={task.id} size={80} strokeWidth={3} />
                         </div>
                     )
                 })
