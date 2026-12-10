@@ -18,7 +18,7 @@ export default function AllComppletedTasksMembers({members}:AllComppletedTasksMe
                     <div className="w-5 h-5 relative group">
                         <img referrerPolicy="no-referrer" className="object-fill w-full h-full rounded-full" src={m.imageUrl || profileDefault} alt="profile-image"/>
                         {/* tooltip */}
-                        <span className="hidden absolute whitespace-nowrap text-[12px]  left-1/2 -translate-x-1/2 bg-black -top-4 z-10 group-hover:inline-block">{m.fullName}</span>
+                        <span className="hidden absolute whitespace-nowrap text-[12px] left-1/2 -translate-x-1/2 bg-black -top-5 p-1 rounded-xs z-10 group-hover:inline-block">{m.fullName}</span>
                     </div>
                 )
             })}
