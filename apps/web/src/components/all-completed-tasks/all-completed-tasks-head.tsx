@@ -8,7 +8,7 @@ export default function AllCompletedTasksHead(){
             <div onClick={()=>navigate(-1)} className="w-6 h-6 cursor-pointer">
                 <img src={arrow} className="object-fill w-fulll h-full" alt="arrow" />
             </div>
-            <h1 className="text-primary-pure-white text-2xl">All Tasks</h1>
+            <h1 className="text-primary-pure-white text-2xl">All Completed Tasks</h1>
             <div className="w-6 h-6 invisible">
             </div>
         </div>

@@ -46,7 +46,7 @@ export default function TasksSection() {
             const scrolled = window.scrollY + window.innerHeight;
             const total = document.documentElement.scrollHeight;
 
-            if (scrolled >= total - 10 && !loading && hasMore) {
+            if (scrolled >= total - 100 && !loading && hasMore) {
                 setQnt(prev => prev + STEP);
             }
         }

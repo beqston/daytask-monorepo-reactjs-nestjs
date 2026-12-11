@@ -38,8 +38,8 @@ export class TasksController {
   }
 
   @Get("pending")
-  findPendingTasks(){
-    return this.tasksService.findPendingTasks();
+  findPendingTasks(@Query('qnt', new ParseIntPipe({optional:true})) qnt:number){
+    return this.tasksService.findPendingTasks(qnt);
   }
 
   @Get("pending/from-start")

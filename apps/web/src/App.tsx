@@ -17,6 +17,7 @@ import CreateTask from './pages/create-task'
 import Notification from './pages/notification'
 import Profile from './pages/profile'
 import AllCompletedTasks from './pages/all-completed-tasks'
+import AllPendingTasks from './pages/all-pending-tasks'
 
 function App() {
 
@@ -42,6 +43,7 @@ function App() {
           <Route path='/notification' element={<Notification />} />
           <Route path='/profile' element={<Profile />} />
           <Route path='/all-completed-tasks' element={<AllCompletedTasks />} />
+          <Route path='/all-pending-tasks' element={<AllPendingTasks />} />
         </Route>
       </Route>
       
