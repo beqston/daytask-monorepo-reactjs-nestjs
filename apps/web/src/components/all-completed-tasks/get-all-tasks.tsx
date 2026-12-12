@@ -6,34 +6,9 @@ import ErrorMessage from "../error/error";
 import AllComppletedTasksMembers from "./members";
 import ProjectProgress from "../project-progress";
 import { useNavigate } from "react-router-dom";
+import type { Task } from "../../types/task";
 
-interface Member{
-    id: string,
-    fullName: string,
-    imageUrl: string | null
-}
 
-interface Author{
-    id: string,
-    fullName: string,
-    imageUrl: string | null
-}
-
-interface Task{
-    id: string,
-    title: string,
-    details: string,
-    percentage: number,
-    time:string,
-    date: string,
-    isCompleted: boolean,
-    authorId:string,
-    subtask: string,
-    createdAt: string,
-    updatedAt: string,
-    members:Member[],
-    author: Author
-}
 const STEP = 4;
 export default function GetCompletedAllTasks(){
     const[tasks, setTasks] = useState<Task[]>([]);
@@ -42,7 +17,6 @@ export default function GetCompletedAllTasks(){
     const navigate = useNavigate();
     const[qnt, setQnt]= useState(STEP);
     const[hasMore, sethasMore] = useState(false);
-
 
 
     useEffect(()=>{
@@ -80,10 +54,10 @@ export default function GetCompletedAllTasks(){
         return ()=>{
             window.removeEventListener("scroll", handleScroll);
         }
-    }, [qnt])
+    }, [loading, hasMore])
 
 
-    if(loading){
+    if(loading && tasks.length==0){
         return <Loading />
     }
 
@@ -92,7 +66,7 @@ export default function GetCompletedAllTasks(){
     }
 
     return(
-        <div>
+        <div className="mt-4">
             {
                 tasks.length == 0 && <div className="text-white text-3xl mt-4">Taks not found!</div>
             }
@@ -104,8 +78,15 @@ export default function GetCompletedAllTasks(){
                             <div className="text-primary-pure-white p-3  flex flex-col gap-3">
                                 <h3 className="text-3xl">{task.title}</h3>
                                 <p>{task.details}</p>
+                                {
+                                    task.subtask && <p>{task.subtask}</p>
+                                }
+                                <div className="flex flex-col">
+                                   <span className="text-primary-white-400">Due on: {task.date}</span>
+                                   <span className="text-primary-white-400">Time: {task.time}</span>
+                                </div>
                                 <div className="flex gap-2 items-center">
-                                    <h4 className="text-xl text-primary-grey-100">All Members</h4>
+                                    <h4 className="text-xl text-primary-grey-100">Team Members:</h4>
                                     <AllComppletedTasksMembers members={task.members} />
                                 </div>
                             </div>

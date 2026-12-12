@@ -80,14 +80,16 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     });
   }
 
-  findPendingTasks(qnt:number = 4) {
-    return this.prisma.task.findMany({
+  async findPendingTasks(qnt:number = 4) {
+    const tasks=await this.prisma.task.findMany({
       where: {
         isCompleted: false,
       },
       include: this.taskInclude,
       take:qnt
     });
+
+    return tasks;
   }
 
   findPendingTasksFromStart() {
