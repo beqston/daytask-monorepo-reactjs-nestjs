@@ -1,0 +1,53 @@
+import { useEffect } from "react"
+
+interface FilterWrapperProps{
+    showFilter:boolean;
+    setShowFilter: React.Dispatch<React.SetStateAction<boolean>>;
+    filterRef: React.RefObject<HTMLDivElement | null>;
+}
+
+export default function FilterWrapper({showFilter, setShowFilter, filterRef}:FilterWrapperProps){
+    
+    function handleCloseFilter(e: PointerEvent){
+        if(filterRef.current && !filterRef.current.contains(e.target as Node)){
+            setShowFilter(prev=>!prev);
+            console.log("click")
+        }
+    }
+    useEffect(()=>{
+        window.addEventListener("pointerdown", handleCloseFilter);
+        console.log(showFilter)
+        return ()=>{
+            window.removeEventListener("pointerdown", handleCloseFilter)
+        }
+    }, [showFilter])
+
+    return(
+        <div className='bg-white p-2 flex flex-wrap gap-2 text-black fixed top-2 left-0 w-full lg:w-[70%] lg:translate-[21.5%] xl:translate-1/2 xl:w-1/2 min-h-30 z-10'>
+            {/* title input */}
+            <label htmlFor="title">
+                <input type="text" name="title" id="title" placeholder='title' className='border-2 border-r-primary-blue-100 placeholder:text-primary-grey-100'/>
+            </label>
+
+            {/* details input */}
+            <label htmlFor="details">
+                <input type="text" name="details" id="details" placeholder='details' className='border-2 border-r-primary-blue-100 placeholder:text-primary-grey-100'/>
+            </label>
+
+            {/* full date input */}
+            <div className='flex gap-2'>
+                <label htmlFor="from-date">
+                    <span className='p-2'>From:</span>
+                    <input type="date" name="from-date" id="from-date"/>
+                </label>
+                <label htmlFor="to-date">
+                    <span className='p-2'>To:</span>
+                    <input type="date" name="to-date" id="to-date"/>
+                </label>
+            </div>
+
+            <button type='button' className='absolute bottom-1 right-1 border border-primary-white-400 bg-primary-black-200 px-4 py-2 rounded-xl'>Search</button>
+            <button type="button" onClick={()=>setShowFilter(false)} className='text-2xl absolute right-1 top-1 p-2 font-bold'>X</button>
+        </div>
+    )
+}
