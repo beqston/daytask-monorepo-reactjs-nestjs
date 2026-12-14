@@ -12,3 +12,11 @@ export interface Task {
   title: string;
   status: 'TODO' | 'IN_PROGRESS' | 'DONE';
 }
+
+
+export interface QuerySearch{
+  title?:string, 
+  details?:string, 
+  dateFrom?:string, 
+  toDate?:string
+}

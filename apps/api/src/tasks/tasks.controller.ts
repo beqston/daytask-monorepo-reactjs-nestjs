@@ -3,6 +3,7 @@ import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { GetUser } from 'src/auth/decorators/get-user.decorator';
+import { QuerySearch } from '@daytask/types';
 
 @Controller({path:'tasks', version:'1'})
 export class TasksController {
@@ -60,6 +61,10 @@ export class TasksController {
   @Get(':id')
   findOneTask(@Param('id') id: string) {
     return this.tasksService.findOneTask(id);
+  }
+
+  async searchTasks(query:QuerySearch){
+
   }
 
   @Patch(':id')
