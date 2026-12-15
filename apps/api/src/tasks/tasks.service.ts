@@ -2,6 +2,8 @@ import { BadRequestException, Injectable, NotFoundException, UnauthorizedExcepti
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { QuerySearch } from '@daytask/types';
+
 
 @Injectable()
 export class TasksService {
@@ -137,7 +139,22 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     if(!task) throw new NotFoundException("Task not found!");
     return task;
   }
+//  title: query.title ? { contains: query.title, mode: 'insensitive' } : undefined,
+  async searchTasks(query:QuerySearch){
+    const tasks = await this.prisma.task.findMany({
+      where:{
+        title:query.title? {contains:query.title, mode:"insensitive"}: undefined,
+        details:query.details?{contains:query.details, mode:'insensitive'}:undefined,
+        date:{
+          gte:query.dateFrom || undefined, 
+          lte:query.toDate || undefined,
+        }
+      }
+    })
 
+    return tasks;
+  }
+  
   update(id: number, updateTaskDto: UpdateTaskDto) {
     return `This action updates a #${id} task`;
   }
