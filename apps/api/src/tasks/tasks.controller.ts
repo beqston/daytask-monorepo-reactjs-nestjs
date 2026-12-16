@@ -3,6 +3,7 @@ import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { GetUser } from 'src/auth/decorators/get-user.decorator';
+import { QuerySearchDTO } from './dto/query-search.dto';
 
 @Controller({path:'tasks', version:'1'})
 export class TasksController {
@@ -55,6 +56,11 @@ export class TasksController {
   @Get("/for-profile")
   myTasksForProfile(@GetUser('id') id:string, @Query("quantity", new ParseIntPipe({optional:true})) quantity:number){
     return this.tasksService.findMyTasksForProfile(id, quantity);
+  }
+
+  @Get('search-tasks')
+  searchTaks(@Query() query:QuerySearchDTO){
+    return this.tasksService.searchTasks(query)
   }
 
   @Get(':id')

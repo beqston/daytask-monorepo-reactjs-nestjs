@@ -139,7 +139,7 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
     if(!task) throw new NotFoundException("Task not found!");
     return task;
   }
-//  title: query.title ? { contains: query.title, mode: 'insensitive' } : undefined,
+
   async searchTasks(query:QuerySearch){
     const tasks = await this.prisma.task.findMany({
       where:{
