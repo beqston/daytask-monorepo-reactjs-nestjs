@@ -1,13 +1,16 @@
 import type { QuerySearch } from "@daytask/types";
 import { useEffect, useState } from "react"
+import api from "../../api/api";
 
 interface FilterWrapperProps{
     showFilter:boolean;
     setShowFilter: React.Dispatch<React.SetStateAction<boolean>>;
     filterRef: React.RefObject<HTMLDivElement | null>;
+    isSearch:boolean;
+    setIsSearch:React.Dispatch<React.SetStateAction<boolean>>,
 }
 
-export default function FilterWrapper({showFilter, setShowFilter, filterRef}:FilterWrapperProps){
+export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch}:FilterWrapperProps){
     const[query, setQuery] = useState<QuerySearch | null>(null);
 
     // handle close when click filter conainer outside
@@ -37,7 +40,8 @@ export default function FilterWrapper({showFilter, setShowFilter, filterRef}:Fil
 
     async function handleSearchQuery(){
         try {
-            
+            const { data } = await api.get('/tasks/search-tasks');
+            console.log(data)
         } catch (error) {
             
         }
@@ -45,6 +49,7 @@ export default function FilterWrapper({showFilter, setShowFilter, filterRef}:Fil
 
     useEffect(()=>{
         console.log(query)
+        
 }, [query])
 
     return(
@@ -71,7 +76,7 @@ export default function FilterWrapper({showFilter, setShowFilter, filterRef}:Fil
                 </label>
             </div>
 
-            <button type='button' className='absolute bottom-1 right-1 border border-primary-white-400 bg-primary-black-200 px-4 py-2 rounded-xl'>Search</button>
+            <button onClick={handleSearchQuery} type='button' className='absolute bottom-1 right-1 border border-primary-white-400 bg-primary-black-200 px-4 py-2 rounded-xl'>Search</button>
             <button type="button" onClick={()=>setShowFilter(false)} className='text-2xl absolute right-1 top-1 p-2 font-bold'>X</button>
         </div>
     )

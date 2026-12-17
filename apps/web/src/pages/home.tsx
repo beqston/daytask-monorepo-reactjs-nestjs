@@ -8,34 +8,43 @@ import CompleteTaskHead from '../components/home/complete-task-head'
 import CompleteTasksWrapper from '../components/home/complete-tasks-wrapper'
 import OngoingProjectsHead from '../components/home/ongoing-projects-head'
 import PendingTasksWrapper from '../components/home/pending-tasks-wrapper'
+import { useState } from 'react'
+import SearchContainer from '../components/home/search-container'
 
 
 export default function Home(){
+    const[isSearch, setIsSearch] = useState(true);
+    const[searchedTasks, setSearchedTasks] = useState([]);
     return(
        <PagesWrapper>
 
             {/* head of home page */}
             <HomeHead />
-
             {/* input container */}
-            <InputContainer/>
+            <InputContainer isSearch={isSearch} setIsSearch={setIsSearch} />
 
-            {/* complete task head */}
-            <CompleteTaskHead />
+            {
+                !isSearch ? (
+                    <>
 
-            {/* complete tasks */}
-            <CompleteTasksWrapper>
-                <CompleteTask />
-            </CompleteTasksWrapper>
+                        {/* complete task head */}
+                        <CompleteTaskHead />
 
-            <PendingTasksWrapper>
-                {/* ongoing projects head */}
-                <OngoingProjectsHead />
+                        {/* complete tasks */}
+                        <CompleteTasksWrapper>
+                            <CompleteTask />
+                        </CompleteTasksWrapper>
 
-                {/* ongoing projects container */}
-                <PendingTasksContainer  />
-            </PendingTasksWrapper>
+                        <PendingTasksWrapper>
+                            {/* ongoing projects head */}
+                            <OngoingProjectsHead />
 
+                            {/* ongoing projects container */}
+                            <PendingTasksContainer  />
+                        </PendingTasksWrapper>
+                    </>
+                ):(<SearchContainer />)
+            }
 
             <Navbar />
        </PagesWrapper>
