@@ -1,6 +1,7 @@
 import type { QuerySearch } from "@daytask/types";
 import { useEffect, useState } from "react"
 import api from "../../api/api";
+import type { Task } from "../../types/task";
 
 interface FilterWrapperProps{
     showFilter:boolean;
@@ -8,9 +9,10 @@ interface FilterWrapperProps{
     filterRef: React.RefObject<HTMLDivElement | null>;
     isSearch:boolean;
     setIsSearch:React.Dispatch<React.SetStateAction<boolean>>,
+    setSearchedTasks:React.Dispatch<React.SetStateAction<Task[]>>,
 }
 
-export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch}:FilterWrapperProps){
+export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch, setSearchedTasks}:FilterWrapperProps){
     const[query, setQuery] = useState<QuerySearch | null>(null);
 
     // handle close when click filter conainer outside
@@ -41,7 +43,8 @@ export default function FilterWrapper({showFilter, setShowFilter, filterRef, isS
     async function handleSearchQuery(){
         try {
             const { data } = await api.get('/tasks/search-tasks');
-            console.log(data)
+            console.log(data);
+            setSearchedTasks(data);
         } catch (error) {
             
         }
