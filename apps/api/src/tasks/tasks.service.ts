@@ -150,7 +150,7 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
           lte:query.toDate || undefined,
         }
       }
-    })
+    });
 
     return tasks;
   }
