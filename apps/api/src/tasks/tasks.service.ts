@@ -149,7 +149,8 @@ async findMyTasksForProfile(authorId: string, qnt: number = 3) {
           gte:query.dateFrom || undefined, 
           lte:query.toDate || undefined,
         }
-      }
+      },
+      include:this.taskInclude,
     });
 
     return tasks;

@@ -8,11 +8,12 @@ interface FilterWrapperProps{
     setShowFilter: React.Dispatch<React.SetStateAction<boolean>>;
     filterRef: React.RefObject<HTMLDivElement | null>;
     isSearch:boolean;
-    setIsSearch:React.Dispatch<React.SetStateAction<boolean>>,
-    setSearchedTasks:React.Dispatch<React.SetStateAction<Task[]>>,
+    setIsSearch:React.Dispatch<React.SetStateAction<boolean>>;
+    setSearchedTasks:React.Dispatch<React.SetStateAction<Task[]>>;
+    setIsFilterSearch:React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch, setSearchedTasks}:FilterWrapperProps){
+export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch, setSearchedTasks, setIsFilterSearch}:FilterWrapperProps){
     const[query, setQuery] = useState<QuerySearch | null>(null);
 
     // handle close when click filter conainer outside
@@ -45,6 +46,7 @@ export default function FilterWrapper({showFilter, setShowFilter, filterRef, isS
             const { data } = await api.get('/tasks/search-tasks');
             console.log(data);
             setSearchedTasks(data);
+            setIsFilterSearch(true);
         } catch (error) {
             
         }

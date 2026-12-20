@@ -8,14 +8,18 @@ import CompleteTaskHead from '../components/home/complete-task-head'
 import CompleteTasksWrapper from '../components/home/complete-tasks-wrapper'
 import OngoingProjectsHead from '../components/home/ongoing-projects-head'
 import PendingTasksWrapper from '../components/home/pending-tasks-wrapper'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import SearchContainer from '../components/home/search-container'
 import type { Task } from '../types/task'
 
 
 export default function Home(){
-    const[isSearch, setIsSearch] = useState(true);
+    const[isSearch, setIsSearch] = useState(false);
     const[searchedTasks, setSearchedTasks] = useState<Task[] | []>([]);
+    const[loading, setLoading] = useState(false);
+    useEffect(()=>{
+console.log(searchedTasks)
+    }, [searchedTasks])
 
     return(
        <PagesWrapper>
@@ -23,7 +27,7 @@ export default function Home(){
             {/* head of home page */}
             <HomeHead />
             {/* input container */}
-            <InputContainer setSearchedTasks={setSearchedTasks} isSearch={isSearch} setIsSearch={setIsSearch} />
+            <InputContainer setLoading={setLoading} setSearchedTasks={setSearchedTasks} isSearch={isSearch} setIsSearch={setIsSearch} />
 
             {
                 !isSearch ? (
@@ -45,7 +49,7 @@ export default function Home(){
                             <PendingTasksContainer  />
                         </PendingTasksWrapper>
                     </>
-                ):(<SearchContainer searchedTasks={searchedTasks} />)
+                ):(<SearchContainer loading={loading} searchedTasks={searchedTasks} />)
             }
 
             <Navbar />

@@ -1,12 +1,7 @@
 // libs/shared-types/src/task.ts
 
-export interface TaskMember {
-  id: string;
-  fullName: string;
-  imageUrl: string | null;
-}
 
-export interface TaskAuthor {
+export interface TaskProperty {
   id: string;
   fullName: string;
   imageUrl: string | null;
@@ -24,6 +19,6 @@ export interface Task {
   createdAt: string;   
   updatedAt: string;   
   authorId: string;
-  members: TaskMember[];
-  author: TaskAuthor;
+  members: TaskProperty[];
+  author: TaskProperty;
 }
