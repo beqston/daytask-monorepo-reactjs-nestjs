@@ -2,6 +2,7 @@ import type { QuerySearch } from "@daytask/types";
 import { useEffect, useState } from "react"
 import api from "../../api/api";
 import type { Task } from "../../types/task";
+import { useSearchParams } from "react-router-dom";
 
 interface FilterWrapperProps{
     showFilter:boolean;
@@ -15,6 +16,23 @@ interface FilterWrapperProps{
 
 export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch, setSearchedTasks, setIsFilterSearch}:FilterWrapperProps){
     const[query, setQuery] = useState<QuerySearch | null>(null);
+    const[searchParams, setSearchParams] = useSearchParams();
+
+    function updateParams(filters: {
+        title?: string
+        details?: string
+        dateFrom?: string
+        toDate?: string
+    }) {
+        const params: Record<string, string> = {}
+        Object.entries(filters).forEach(([key, value]) => {
+        const trimmed = value?.trim()
+        if (trimmed) {
+            params[key] = trimmed;
+        }
+        })
+        setSearchParams(params)
+    }
 
     // handle close when click filter conainer outside
     useEffect(()=>{

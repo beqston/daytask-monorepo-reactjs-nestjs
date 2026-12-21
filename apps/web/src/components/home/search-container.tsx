@@ -54,10 +54,10 @@ export default function SearchContainer({searchedTasks, loading}:SearchContainer
                                     {
                                         task.subtask && <p>{task.subtask}</p>
                                     }
-                                    <p className="flex">
+                                    <div className="flex">
                                         <p className="font-bold">Time: <span className="text-primary-grey-200">{task.time}</span></p>
                                         <p className="font-bold">Due: <span className="text-primary-grey-200">{task.date}</span></p>
-                                    </p>
+                                    </div>
 
                                     <p className="flex gap-2">
                                         <span className="font-medium">Task Status:</span>
