@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import search from '/images/home/search.png'
 import setting from '/images/home/setting.png'
 import FilterWrapper from './filter'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import type { Task } from '../../types/task'
 
 export interface InputContainerProps {
