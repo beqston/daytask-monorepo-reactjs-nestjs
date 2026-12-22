@@ -32,7 +32,7 @@ export default function Home() {
     return params
   }, [serializedParams, searchParams])
 
-  const hasSearch = Object.keys(searchQuery).length > 0
+  const hasSearch = Object.keys(searchQuery).length > 0;
 
   const [isSearch, setIsSearch] = useState(false)
   const [searchedTasks, setSearchedTasks] = useState<Task[]>([])
@@ -40,14 +40,14 @@ export default function Home() {
 
   useEffect(() => {
     if (!hasSearch) {
-      setIsSearch(false)
-      setSearchedTasks([])
-      return
+      setIsSearch(false);
+      setSearchedTasks([]);
+      return;
     }
 
-    let cancelled = false
-    setIsSearch(true)
-    setLoading(true)
+    let cancelled = false;
+    setIsSearch(true);
+    setLoading(true);
 
     api
       .get<Task[]>('/tasks/search-tasks', { params: searchQuery })

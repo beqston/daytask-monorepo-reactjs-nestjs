@@ -1,106 +1,159 @@
-import type { QuerySearch } from "@daytask/types";
-import { useEffect, useState } from "react"
-import api from "../../api/api";
-import type { Task } from "../../types/task";
-import { useSearchParams } from "react-router-dom";
+import type { QuerySearch } from '@daytask/types'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
-interface FilterWrapperProps{
-    showFilter:boolean;
-    setShowFilter: React.Dispatch<React.SetStateAction<boolean>>;
-    filterRef: React.RefObject<HTMLDivElement | null>;
-    isSearch:boolean;
-    setIsSearch:React.Dispatch<React.SetStateAction<boolean>>;
-    setSearchedTasks:React.Dispatch<React.SetStateAction<Task[]>>;
-    setIsFilterSearch:React.Dispatch<React.SetStateAction<boolean>>;
+const FILTER_KEYS = ['title', 'details', 'dateFrom', 'toDate'] as const
+
+interface FilterWrapperProps {
+  showFilter: boolean
+  setShowFilter: React.Dispatch<React.SetStateAction<boolean>>
+  filterRef: React.RefObject<HTMLDivElement | null>
+  setIsFilterSearch: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-export default function FilterWrapper({showFilter, setShowFilter, filterRef, isSearch, setIsSearch, setSearchedTasks, setIsFilterSearch}:FilterWrapperProps){
-    const[query, setQuery] = useState<QuerySearch | null>(null);
-    const[searchParams, setSearchParams] = useSearchParams();
+export default function FilterWrapper({
+  showFilter,
+  setShowFilter,
+  filterRef,
+  setIsFilterSearch,
+}: FilterWrapperProps) {
+  const [searchParams, setSearchParams] = useSearchParams()
 
-    function updateParams(filters: {
-        title?: string
-        details?: string
-        dateFrom?: string
-        toDate?: string
-    }) {
-        const params: Record<string, string> = {}
-        Object.entries(filters).forEach(([key, value]) => {
-        const trimmed = value?.trim()
-        if (trimmed) {
-            params[key] = trimmed;
-        }
-        })
-        setSearchParams(params)
+  const [query, setQuery] = useState<QuerySearch>(() => ({
+    title: searchParams.get('title') ?? '',
+    details: searchParams.get('details') ?? '',
+    dateFrom: searchParams.get('dateFrom') ?? '',
+    toDate: searchParams.get('toDate') ?? '',
+  }))
+
+  // Outside click-ზე ფილტრის დახურვა
+  useEffect(() => {
+    function handleCloseFilter(e: PointerEvent) {
+      if (filterRef.current && !filterRef.current.contains(e.target as Node)) {
+        setShowFilter(false)
+      }
     }
 
-    // handle close when click filter conainer outside
-    useEffect(()=>{
-        function handleCloseFilter(e: PointerEvent){
-            if(filterRef.current && !filterRef.current.contains(e.target as Node)){
-                setShowFilter(prev=>!prev);
-                console.log("click")
-            }
-        }
-        window.addEventListener("pointerdown", handleCloseFilter);
-        console.log(showFilter)
-        return ()=>{
-            window.removeEventListener("pointerdown", handleCloseFilter)
-        }
-    }, [showFilter]);
+    window.addEventListener('pointerdown', handleCloseFilter)
+    return () => {
+      window.removeEventListener('pointerdown', handleCloseFilter)
+    }
+  }, [filterRef, setShowFilter])
 
-    function handleChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>){
-        setQuery(prev=>{
-            const {value, name} = e.target;
-            return {
-                ...prev,
-                [name]:value
-            }
-        })
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const { name, value } = e.target
+    setQuery((prev) => ({
+      ...prev,
+      [name]: value,
+    }))
+  }
+
+  function handleSearchQuery() {
+    const next = new URLSearchParams(searchParams);
+    console.log("pa:", next)
+
+    for (const key of FILTER_KEYS) {
+      const trimmed = query[key]?.trim()
+      if (trimmed) {
+        next.set(key, trimmed)
+      } else {
+        next.delete(key)
+      }
     }
 
-    async function handleSearchQuery(){
-        try {
-            const { data } = await api.get('/tasks/search-tasks');
-            console.log(data);
-            setSearchedTasks(data);
-            setIsFilterSearch(true);
-        } catch (error) {
-            
-        }
+    setIsFilterSearch(true)
+    setSearchParams(next)
+    setShowFilter(false)
+  }
+
+  function handleClearFilters() {
+    const next = new URLSearchParams(searchParams)
+    for (const key of FILTER_KEYS) {
+      next.delete(key)
     }
 
-    useEffect(()=>{
-        console.log(query)
-        
-}, [query])
+    setQuery({ title: '', details: '', dateFrom: '', toDate: '' })
+    setIsFilterSearch(false)
+    setSearchParams(next)
+    setShowFilter(false)
+  }
 
-    return(
-        <div className='bg-white p-2 flex flex-wrap gap-2 text-black fixed top-2 left-0 w-full lg:w-[70%] lg:translate-[21.5%] xl:translate-1/2 xl:w-1/2 min-h-30 z-10'>
-            {/* title input */}
-            <label htmlFor="title">
-                <input onChange={handleChange} type="text" name="title" id="title" placeholder='title' className='border-2 border-r-primary-blue-100 placeholder:text-primary-grey-100'/>
-            </label>
+  if (!showFilter) return null
 
-            {/* details input */}
-            <label htmlFor="details">
-                <input onChange={handleChange} type="text" name="details" id="details" placeholder='details' className='border-2 border-r-primary-blue-100 placeholder:text-primary-grey-100'/>
-            </label>
+  return (
+    <div className="bg-white p-2 flex flex-wrap gap-2 text-black fixed top-2 left-0 w-full lg:w-[70%] lg:translate-[21.5%] xl:translate-1/2 xl:w-1/2 min-h-30 z-10">
+      <label htmlFor="title">
+        <input
+          onChange={handleChange}
+          value={query.title ?? ''}
+          type="text"
+          name="title"
+          id="title"
+          placeholder="title"
+          className="border-2 border-r-primary-blue-100 placeholder:text-primary-grey-100"
+        />
+      </label>
 
-            {/* full date input */}
-            <div className='flex gap-2'>
-                <label htmlFor="from-date">
-                    <span className='p-2 font-bold'>From:</span>
-                    <input onChange={handleChange} type="date" name="from-date" id="from-date"/>
-                </label>
-                <label htmlFor="to-date">
-                    <span className='p-2 font-bold'>To:</span>
-                    <input onChange={handleChange} type="date" name="to-date" id="to-date"/>
-                </label>
-            </div>
+      <label htmlFor="details">
+        <input
+          onChange={handleChange}
+          value={query.details ?? ''}
+          type="text"
+          name="details"
+          id="details"
+          placeholder="details"
+          className="border-2 border-r-primary-blue-100 placeholder:text-primary-grey-100"
+        />
+      </label>
 
-            <button onClick={handleSearchQuery} type='button' className='absolute bottom-1 right-1 border border-primary-white-400 bg-primary-black-200 px-4 py-2 rounded-xl'>Search</button>
-            <button type="button" onClick={()=>setShowFilter(false)} className='text-2xl absolute right-1 top-1 p-2 font-bold'>X</button>
-        </div>
-    )
+      <div className="flex gap-2">
+        <label htmlFor="dateFrom">
+          <span className="p-2 font-bold">From:</span>
+          <input
+            onChange={handleChange}
+            value={query.dateFrom ?? ''}
+            type="date"
+            name="dateFrom"
+            id="dateFrom"
+          />
+        </label>
+
+        <label htmlFor="toDate">
+          <span className="p-2 font-bold">To:</span>
+          <input
+            onChange={handleChange}
+            value={query.toDate ?? ''}
+            type="date"
+            name="toDate"
+            id="toDate"
+          />
+        </label>
+      </div>
+
+      <div className="flex gap-2 absolute bottom-1 right-1">
+        <button
+          onClick={handleClearFilters}
+          type="button"
+          className="border border-primary-white-400 px-3 py-2 rounded-xl"
+        >
+          Clear
+        </button>
+        <button
+          onClick={handleSearchQuery}
+          type="button"
+          className="border border-primary-white-400 bg-primary-black-200 px-4 py-2 rounded-xl"
+        >
+          Search
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setShowFilter(false)}
+        className="text-2xl absolute right-1 top-1 p-2 font-bold"
+      >
+        X
+      </button>
+    </div>
+  )
 }

@@ -16,7 +16,7 @@ export default function InputContainer({
   setIsSearch,
   setSearchedTasks,
 }: InputContainerProps) {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const urlTitle = searchParams.get('title') ?? ''
 
   const [showFilter, setShowFilter] = useState(false)
@@ -26,7 +26,6 @@ export default function InputContainer({
   const [title, setTitle] = useState(urlTitle)
   const [isFilterSearch, setIsFilterSearch] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
-  const navigate = useNavigate()
 
   useEffect(() => {
     setTitle(urlTitle)
@@ -40,7 +39,9 @@ export default function InputContainer({
     const trimmed = title.trim()
     if (!trimmed) return
 
-    navigate(`/home?title=${encodeURIComponent(trimmed)}`);
+    const next = new URLSearchParams(searchParams)
+    next.set('title', trimmed)
+    setSearchParams(next)
   }
 
   function handleSearchClick() {
@@ -60,19 +61,22 @@ export default function InputContainer({
     if (isEmpty && !isInputFocused && isSearch && !isFilterSearch) {
       setIsSearch(false)
       setSearchedTasks([])
-      if (urlTitle) {
-        navigate('/home', { replace: true })
+
+      if (searchParams.has('title')) {
+        const next = new URLSearchParams(searchParams)
+        next.delete('title')
+        setSearchParams(next, { replace: true })
       }
     }
   }, [
     title,
-    urlTitle,
+    searchParams,
+    setSearchParams,
     isFocused,
     isSearch,
     isFilterSearch,
     setIsSearch,
     setSearchedTasks,
-    navigate,
   ])
 
   return (
@@ -113,9 +117,6 @@ export default function InputContainer({
           showFilter={showFilter}
           setShowFilter={setShowFilter}
           filterRef={filterRef}
-          isSearch={isSearch}
-          setIsSearch={setIsSearch}
-          setSearchedTasks={setSearchedTasks}
           setIsFilterSearch={setIsFilterSearch}
         />
       )}
