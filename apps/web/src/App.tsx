@@ -18,6 +18,7 @@ import Notification from './pages/notification'
 import Profile from './pages/profile'
 import AllCompletedTasks from './pages/all-completed-tasks'
 import AllPendingTasks from './pages/all-pending-tasks'
+import ResetPassword from './pages/forgot-password'
 
 function App() {
 
@@ -30,6 +31,7 @@ function App() {
           <Route path='/' element={<GreetingPage/>}/>
           <Route path='/sign-up' element={<SignUp/>}/>
           <Route path='/sign-in' element={<SignIn/>}/>
+          <Route path='/reset-password' element={<ResetPassword/>}/>
         </Route>
 
         <Route element={<ProtectedLayout />}>
