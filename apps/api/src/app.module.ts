@@ -12,6 +12,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 import { TasksModule } from './tasks/tasks.module';
+import { MailService } from './mail/mail.service';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { TasksModule } from './tasks/tasks.module';
     AppService,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
+    MailService,
   ],
 })
 export class AppModule {}
