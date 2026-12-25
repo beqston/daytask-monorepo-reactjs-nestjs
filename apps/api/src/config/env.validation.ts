@@ -12,4 +12,7 @@ export const envValidationSchema = joi.object({
     CLOUDINARY_API_SECRET:joi.string().required(),
     GOOGLE_CLIENT_ID:joi.string().required(),
     GOOGLE_CLIENT_SECRET:joi.string().required(),
+    RESEND_API_KEY:joi.string().required(),
+    MAIL_FROM:joi.string().required(),
+    FRONTEND_URL:joi.string().required(),
 })

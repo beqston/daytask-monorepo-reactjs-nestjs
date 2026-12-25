@@ -7,6 +7,7 @@ import { RefreshGuard } from './guards/jwt-refresh.guard';
 import { GetUser } from './decorators/get-user.decorator';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { LocalGuard } from './guards/local.guard';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
 
 @Controller({path:"auth", version:"1"})
 export class AuthController {
@@ -86,6 +87,11 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   getMe(@GetUser("id") id:string){
     return this.authService.findById(id);
+  }
+
+  @Post('forgot-password')
+  forgotPassword(@Body() dto:ForgotPasswordDto){
+    return this.authService.forgotPassword(dto.email);
   }
 
   @Post('google')

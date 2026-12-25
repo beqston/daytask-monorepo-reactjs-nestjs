@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotAcceptableException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotAcceptableException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { JwtPayloadType } from 'src/types/jwtpayload';
 import { ConfigService } from '@nestjs/config';
@@ -6,6 +6,8 @@ import bcrypt from "bcrypt"
 import { PrismaService } from 'src/prisma/prisma.service';
 import { User } from '@prisma/client';
 import { OAuth2Client } from 'google-auth-library';
+import { MailService } from 'src/mail/mail.service';
+import * as crypto from "crypto"; 
 
 interface GoogleUserInfo {
   sub: string;
@@ -21,7 +23,8 @@ export class AuthService {
   constructor(
     private jwtService:JwtService,
     private configService:ConfigService,
-    private prisma:PrismaService
+    private prisma:PrismaService,
+    private mailService:MailService
   ){
     this.googleClient = new OAuth2Client(
       this.configService.get<string>(
@@ -204,5 +207,39 @@ async loginWithGoogle(accessToken: string) {
     user: safeUser,
   };
 }
+
+  async forgotPassword(email:string){
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = await this.prisma.user.findUnique({where:{email:normalizedEmail}});
+    if (!user) {
+      return {
+        message: 'If an account with that email exists, a reset link has been sent.',
+      };
+    }
+
+    const rawToken = crypto.randomBytes(32).toString("hex");
+    const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+
+    try {
+      const frontendUrl = this.configService.get<string>('auth.frontendUrl');
+      const resetUrl = `${frontendUrl ?? 'http://localhost:5173'}/reset-password?token=${rawToken}`;
+      await this.mailService.sendPasswordResetLink(user.email, resetUrl);
+      await this.prisma.user.update({
+        where:{id:user.id},
+        data:{
+          resetPasswordTokenHash:tokenHash,
+          resetPasswordExpiresAt:expiresAt,
+        }
+      });
+    } catch (error) {
+        console.error('Failed to send password reset email', error);
+        throw new ServiceUnavailableException('Unable to send reset email right now.');
+    }
+
+    return {
+      message: 'If an account with that email exists, a reset link has been sent.',
+    };
+  }
 
 }

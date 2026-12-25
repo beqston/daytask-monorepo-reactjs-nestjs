@@ -8,11 +8,13 @@ import { PassportModule } from "@nestjs/passport";
 import { JwtAuthStrategy } from "./strategies/jwt-auth.strategy";
 import { AuthController } from "./auth.controller";
 import { JwtRefreshStrategy } from "./strategies/jwt-refresh.strategy";
+import { MailModule } from "src/mail/mail.module";
 
 @Module({
   imports: [
     UsersModule,
     PassportModule,
+    MailModule,
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({

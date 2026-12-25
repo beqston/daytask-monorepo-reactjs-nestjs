@@ -15,23 +15,27 @@ enum Roles{
 
 
 model User {
-  id                 String   @id @default(uuid())
-  email              String   @unique
-  googleId           String?  @unique
-  fullName           String
-  password           String?
-  isPublic           Boolean  @default(true)
-  isActive           Boolean  @default(true)
-  imageUrl           String?
-  imagePublicId      String?
-  hashedRefreshToken String?
-  role               Roles    @default(USER)
+  id                        String   @id @default(uuid())
+  email                     String   @unique
+  googleId                  String?  @unique
+  fullName                  String
+  password                  String?
+  isPublic                  Boolean  @default(true)
+  isActive                  Boolean  @default(true)
+  imageUrl                  String?
+  imagePublicId             String?
+  hashedRefreshToken        String?
+  resetPasswordTokenHash    String?
+  resetPasswordExpiresAt    DateTime?
+  role                      Roles    @default(USER)
 
-  authoredTasks      Task[]   @relation("TaskAuthor")
-  assignedTasks      Task[]   @relation("TaskMembers")
+  authoredTasks             Task[]   @relation("TaskAuthor")
+  assignedTasks             Task[]   @relation("TaskMembers")
 
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  @@index([resetPasswordTokenHash])
 }
 
 
@@ -54,4 +58,5 @@ model Task {
   @@index([authorId])
   @@index([date])
   @@index([isCompleted, date])
+
 }

@@ -12,4 +12,7 @@ export default registerAs('auth', () => ({
   cloudinaryApiSecret:process.env.CLOUDINARY_API_SECRET,
   googleClientSecret:process.env.GOOGLE_CLIENT_SECRET,
   googleClientId:process.env.GOOGLE_CLIENT_ID,
+  resendApiKey:process.env.RESEND_API_KEY,
+  mailFrom:process.env.MAIL_FROM,
+  frontendUrl:process.env.FRONTEND_URL,
 }));

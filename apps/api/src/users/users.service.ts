@@ -15,7 +15,7 @@ export class UsersService {
     private prisma:PrismaService, 
     private configService:ConfigService,
     private jwtService:JwtService,
-    private cloudinaryService:CloudinaryService
+    private cloudinaryService:CloudinaryService,
   ){}
   private get cookieOptions() {
     return {
