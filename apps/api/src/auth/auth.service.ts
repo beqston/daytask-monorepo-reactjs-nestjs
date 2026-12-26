@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotAcceptableException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotAcceptableException, NotFoundException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { JwtPayloadType } from 'src/types/jwtpayload';
 import { ConfigService } from '@nestjs/config';
@@ -8,6 +8,7 @@ import { User } from '@prisma/client';
 import { OAuth2Client } from 'google-auth-library';
 import { MailService } from 'src/mail/mail.service';
 import * as crypto from "crypto"; 
+import { ResetPasswordDto } from './dto/reset-password.dto';
 
 interface GoogleUserInfo {
   sub: string;
@@ -242,4 +243,34 @@ async loginWithGoogle(accessToken: string) {
     };
   }
 
+  async resetPassword(dto:ResetPasswordDto){
+
+    const tokenHash = crypto.createHash("sha256").update(dto.token.trim()).digest("hex");
+    
+    const user = await this.prisma.user.findFirst({
+      where:{
+        resetPasswordTokenHash:tokenHash,
+        resetPasswordExpiresAt:{
+          gt:new Date(),
+        }
+      }
+    });
+    if (!user) {
+      throw new BadRequestException('Reset token is invalid or has expired.');
+    }
+
+    const passwordHash = await bcrypt.hash(dto.password, 10);
+    await this.prisma.user.update({
+      where:{id:user.id},
+      data:{
+        password:passwordHash,
+        resetPasswordTokenHash:null,
+        resetPasswordExpiresAt:null,
+      }
+    })
+
+    return {
+      message: 'Password has been reset successfully.',
+    };
+  }
 }
