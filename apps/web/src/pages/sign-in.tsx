@@ -94,7 +94,7 @@ export default function SignIn() {
                     />
 
                     <p className="flex justify-end mt-1 text-primary-blue-100 text-[14px]">
-                        <Link to="/reset-password">Forgot Password?</Link>
+                        <Link to="/forgot-password">Forgot Password?</Link>
                     </p>
 
                     <div className="bg-primary-yellow-100 cursor-pointer text-xl p-2 mt-4">

@@ -90,11 +90,13 @@ export class AuthController {
     return this.authService.findById(id);
   }
 
+  @Public(true)
   @Post('forgot-password')
   forgotPassword(@Body() dto:ForgotPasswordDto){
     return this.authService.forgotPassword(dto.email);
   }
 
+  @Public(true)
   @Post('reset-password')
   resetPassword(@Body() dto:ResetPasswordDto){
     return this.authService.resetPassword(dto);
