@@ -10,7 +10,6 @@ export default function ForgotPassword(){
             <ForgotPasswordHead />
             <DayTask justify="justify-center"/>
             <ForgotPasswordForm />
-            
         </PagesWrapper>
     )
 }
