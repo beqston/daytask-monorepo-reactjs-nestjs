@@ -235,11 +235,11 @@ async loginWithGoogle(accessToken: string) {
       });
     } catch (error) {
         console.error('Failed to send password reset email', error);
-        throw new ServiceUnavailableException('Unable to send reset email right now.');
+        throw new ServiceUnavailableException('Unable to send reset email right now');
     }
 
     return {
-      message: 'If an account with that email exists, a reset link has been sent.',
+      message: 'If an account with that email exists, a reset link has been sent',
     };
   }
 
@@ -270,7 +270,7 @@ async loginWithGoogle(accessToken: string) {
     })
 
     return {
-      message: 'Password has been reset successfully.',
+      message: 'Password has been reset successfully',
     };
   }
 }

@@ -14,6 +14,7 @@ export default function ForgotPasswordForm(){
             setLoading(true);
             const { data } = await api.post("/auth/forgot-password", {email});
             setMessage(data.message);
+            setEmail("");
         } catch (error) {
             let text = "Something Went Wrong!";
             if(isAxiosError(error)){

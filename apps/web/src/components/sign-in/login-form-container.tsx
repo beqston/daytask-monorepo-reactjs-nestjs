@@ -15,6 +15,7 @@ interface LoginFormContainerProps{
 export default function LoginFormContainer({ setErrorText }:LoginFormContainerProps){
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
+    const[inputType, setInputType] = useState<"password" | "text">("password");
     
     const [formData, setFormData] = useState({
         email: "",
@@ -40,6 +41,11 @@ export default function LoginFormContainer({ setErrorText }:LoginFormContainerPr
             setErrorText(typeof err === "string" ? err : "Login failed");
         }
     }
+
+    function changeType(){
+        setInputType(prev=> prev == "password" ? "text" : "password");
+    }
+
     return(
         <>
             {/* welcome back heading */}
@@ -49,6 +55,7 @@ export default function LoginFormContainer({ setErrorText }:LoginFormContainerPr
             <form onSubmit={handleLogin}>
                 <Input
                     onChange={handleChange}
+                    changeType={changeType}
                     type="email"
                     htmlFor="email"
                     value={formData.email}
@@ -58,7 +65,8 @@ export default function LoginFormContainer({ setErrorText }:LoginFormContainerPr
                 />
                 <Input
                     onChange={handleChange}
-                    type="password"
+                    changeType={changeType}
+                    type={inputType}
                     htmlFor="password"
                     value={formData.password}
                     placeholder="Password"
